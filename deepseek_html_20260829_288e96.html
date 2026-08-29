@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scolasticidio a Gaza</title>
+
+    <style>
+        /* ===== STILI GENERALI ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0ede8;
+            padding: 30px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.10);
+            padding: 35px 30px 30px 30px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            border-left: 8px solid #b31b1b;
+            padding-left: 20px;
+            margin-bottom: 6px;
+        }
+
+        .subhead {
+            font-size: 1rem;
+            color: #4a4a4a;
+            margin-left: 28px;
+            margin-bottom: 25px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #e6e0d6;
+            font-weight: 400;
+        }
+
+        .subhead strong {
+            color: #b31b1b;
+            font-weight: 600;
+        }
+
+        /* ===== LINK VIDEO (solo testo) ===== */
+        .video-link-only {
+            margin: 12px 0 18px 0;
+            padding: 8px 14px;
+            background: #f8f6f2;
+            border-radius: 10px;
+            border-left: 4px solid #b31b1b;
+            font-size: 0.95rem;
+        }
+
+        .video-link-only a {
+            color: #b31b1b;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted #b9b0a3;
+            transition: border-bottom 0.2s;
+        }
+
+        .video-link-only a:hover {
+            border-bottom: 2px solid #b31b1b;
+        }
+
+        .video-link-only .video-icon {
+            margin-right: 8px;
+            font-size: 1.1rem;
+        }
+
+        .map-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 100%;
+            background: #eef2f0;
+            border-radius: 20px;
+            border: 1px solid #d9d2c5;
+            overflow: hidden;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+        }
+
+        #map {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #dce5df;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 18px;
+            padding: 14px 18px 10px 18px;
+            background: #f8f6f2;
+            border-radius: 0 0 20px 20px;
+            border-top: 1px solid #e0dad2;
+            align-items: center;
+        }
+
+        .legend-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #4a4a4a;
+            letter-spacing: 0.03em;
+            margin-right: 4px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.7rem;
+            color: #2d2d2d;
+        }
+
+        .legend-color {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 1px solid rgba(0,0,0,0.2);
+            flex-shrink: 0;
+        }
+
+        /* ===== SEZIONI COMUNI ===== */
+        .section {
+            margin-top: 28px;
+            padding: 20px 22px;
+            background: #f8f6f2;
+            border-radius: 16px;
+            border: 1px solid #e0dad2;
+        }
+
+        .section h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #b31b1b;
+            padding-bottom: 10px;
+        }
+
+        .section h2 .badge {
+            background: #b31b1b;
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 14px;
+            border-radius: 40px;
+            font-weight: 600;
+        }
+
+        /* ===== INFOGRAFICA (CARD) ===== */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 18px 16px 14px 16px;
+            border: 1px solid #e6e0d6;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        .card .label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #6f6a62;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .card .number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            line-height: 1.1;
+            color: #1e1e1e;
+            margin-bottom: 4px;
+        }
+
+        .card .number .small {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #4d4d4d;
+        }
+
+        .card .desc {
+            font-size: 0.85rem;
+            color: #3d3d3d;
+            line-height: 1.4;
+        }
+
+        .card .source {
+            font-size: 0.65rem;
+            color: #7a7267;
+            margin-top: 10px;
+            border-top: 1px dashed #ddd8cf;
+            padding-top: 8px;
+        }
+
+        .card .source a {
+            color: #7a7267;
+            text-decoration: none;
+            border-bottom: 1px dotted #b9b0a3;
+        }
+
+        .card .source a:hover {
+            color: #b31b1b;
+            border-bottom-color: #b31b1b;
+        }
+
+        .highlight-red .number {
+            color: #b31b1b;
+        }
+
+        .highlight-dark .number {
+            color: #1e2a3a;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 16px;
+        }
+
+        /* ===== VIDEO ===== */
+        .video-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .video-container video {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 12px;
+            background: #1a1a1a;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .video-upload {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .video-upload label {
+            background: #b31b1b;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .video-upload label:hover {
+            background: #8a1515;
+        }
+
+        .video-upload input[type="file"] {
+            display: none;
+        }
+
+        .video-upload .file-name {
+            font-size: 0.8rem;
+            color: #4a4a4a;
+            font-style: italic;
+        }
+
+        .video-upload button {
+            background: #2c3e50;
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .video-upload button:hover {
+            background: #1a2a3a;
+        }
+
+        /* ===== FONTI ===== */
+        .sources-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px 20px;
+            font-size: 0.78rem;
+            color: #3d3d3d;
+        }
+
+        .sources-grid .source-item {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            padding: 4px 0;
+            border-bottom: 1px dashed #e8e3da;
+        }
+
+        .sources-grid .source-item .univ-name {
+            font-weight: 600;
+            color: #2d2d2d;
+            min-width: 100px;
+            flex-shrink: 0;
+        }
+
+        .sources-grid .source-item .univ-source a {
+            color: #7a7267;
+            text-decoration: none;
+            border-bottom: 1px dotted #b9b0a3;
+        }
+
+        .sources-grid .source-item .univ-source a:hover {
+            color: #b31b1b;
+            border-bottom-color: #b31b1b;
+        }
+
+        .sources-note {
+            margin-top: 14px;
+            font-size: 0.72rem;
+            color: #6a6a6a;
+            border-top: 1px solid #e0dad2;
+            padding-top: 12px;
+            line-height: 1.5;
+        }
+
+        .sources-note strong {
+            color: #b31b1b;
+        }
+
+        .meta {
+            font-size: 0.7rem;
+            color: #7a7267;
+            text-align: right;
+            margin-top: 18px;
+            border-top: 1px solid #e6e0d6;
+            padding-top: 16px;
+        }
+
+        /* ===== STILI PER MAPPA (etichette, popup) ===== */
+        .univ-label {
+            font-family: 'Segoe UI', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            color: #1a1a1a;
+            text-shadow: 
+                -1px -1px 0 white,
+                1px -1px 0 white,
+                -1px 1px 0 white,
+                1px 1px 0 white,
+                0 0 8px rgba(255,255,255,0.8);
+            pointer-events: none;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        .custom-popup {
+            position: absolute;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+            font-family: 'Segoe UI', sans-serif;
+            max-width: 240px;
+            min-width: 180px;
+            padding: 12px 14px;
+            cursor: grab;
+            z-index: 1000;
+            border: 1px solid #e0dad2;
+            user-select: none;
+            touch-action: none;
+        }
+
+        .custom-popup:active {
+            cursor: grabbing;
+        }
+
+        .custom-popup .popup-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 3px;
+            display: block;
+        }
+
+        .custom-popup .popup-status {
+            display: inline-block;
+            color: white;
+            padding: 2px 14px;
+            border-radius: 40px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .custom-popup .popup-detail {
+            font-size: 0.78rem;
+            color: #3d3d3d;
+            margin: 5px 0 4px 0;
+            line-height: 1.4;
+        }
+
+        .custom-popup .popup-source {
+            font-size: 0.6rem;
+            color: #7a7267;
+            border-top: 1px dashed #e0dad2;
+            padding-top: 5px;
+            margin-top: 4px;
+        }
+
+        .custom-popup .popup-source a {
+            color: #7a7267;
+            text-decoration: none;
+            border-bottom: 1px dotted #b9b0a3;
+        }
+
+        .custom-popup .popup-close {
+            position: absolute;
+            top: 6px;
+            right: 8px;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+            color: #999;
+            padding: 0 4px;
+            line-height: 1;
+        }
+
+        .custom-popup .popup-close:hover {
+            color: #b31b1b;
+        }
+
+        .custom-popup .drag-handle {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 28px;
+            cursor: grab;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .custom-popup .drag-handle:active {
+            cursor: grabbing;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 700px) {
+            .container { padding: 20px 15px; }
+            h1 { font-size: 1.6rem; }
+            .subhead { font-size: 0.9rem; margin-left: 16px; }
+            .legend { gap: 8px 12px; padding: 10px 12px; }
+            .legend-item { font-size: 0.6rem; }
+            .grid { grid-template-columns: 1fr 1fr; }
+            .two-col { grid-template-columns: 1fr; gap: 16px; }
+            .sources-grid { grid-template-columns: 1fr; }
+            .sources-grid .source-item .univ-name { min-width: 80px; }
+            .univ-label { font-size: 11px !important; }
+            .custom-popup { max-width: 200px; min-width: 150px; padding: 10px 12px; }
+            .video-container video { max-width: 100%; }
+            .video-link-only { font-size: 0.85rem; }
+        }
+
+        @media (max-width: 480px) {
+            .map-wrapper { padding-bottom: 100%; }
+            .grid { grid-template-columns: 1fr; }
+            .sources-grid .source-item { flex-wrap: wrap; }
+            .sources-grid .source-item .univ-name { min-width: 100%; }
+            .univ-label { font-size: 9px !important; }
+            .custom-popup { max-width: 160px; min-width: 130px; padding: 8px 10px; }
+            .custom-popup .popup-title { font-size: 0.85rem; }
+            .custom-popup .popup-detail { font-size: 0.7rem; }
+            .video-link-only { font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- ===== INTESTAZIONE ===== -->
+    <h1>Scolasticidio a Gaza</h1>
+    <div class="subhead">
+        <strong>Università e Scuole Superiori</strong> – Mappa interattiva, dati sui danni e infografiche riassuntive.
+        Clicca sulle aree colorate per i dettagli. I popup sono <strong>draggabili</strong>.
+    </div>
+
+    <!-- ===== LINK VIDEO (solo testo) ===== -->
+    <div class="video-link-only">
+        <span class="video-icon">▶️</span>
+        <a href="https://www.youtube.com/watch?v=nLcEt2L4DYc&t=38s" target="_blank">
+            Hoda Hijazi, Studentessa all'Islamic University of Gaza, 21 gen 2024
+        </a>
+    </div>
+
+    <!-- ===== MAPPA ===== -->
+    <div class="map-wrapper">
+        <div id="map"></div>
+        <div class="legend" id="legendContainer">
+            <span class="legend-title">Legenda colori</span>
+        </div>
+    </div>
+
+    <!-- ===== VIDEO ===== -->
+    <div class="section">
+        <h2>📹 Documenti Video</h2>
+        <div class="video-container">
+            <video id="videoPlayer" controls width="100%" style="max-width:600px;">
+                <p>Il tuo browser non supporta la riproduzione video.</p>
+            </video>
+            <div class="video-upload">
+                <label for="videoInput">📁 Scegli un video</label>
+                <input type="file" id="videoInput" accept="video/*" />
+                <span class="file-name" id="fileName">Nessun file selezionato</span>
+                <button id="removeVideoBtn">🗑️ Rimuovi</button>
+            </div>
+            <p style="font-size:0.75rem; color:#6a6a6a;">Il video rimane sul tuo computer.</p>
+        </div>
+    </div>
+
+    <!-- ===== INFOGRAFICA 1: UNIVERSITÀ ===== -->
+    <div class="section">
+        <h2>🎓 SCOLASTICIDIO – UNIVERSITÀ <span class="badge">dati 2025</span></h2>
+
+        <div class="grid">
+            <div class="card highlight-red">
+                <div class="label">Campus colpiti</div>
+                <div class="number">95%</div>
+                <div class="desc">dei campus universitari hanno subito danni gravi o sono stati distrutti.</div>
+                <div class="source">Fonte: <a href="https://www.unesco.org/en/articles/unesco-presents-assessment-damage-and-reconstruction-needs-higher-education-institutions-gaza" target="_blank">UNESCO, 2025</a></div>
+            </div>
+            <div class="card highlight-red">
+                <div class="label">Campus completamente distrutti</div>
+                <div class="number">22 <span class="small">su 38</span></div>
+                <div class="desc">22 campus universitari su 38 sono stati rasi al suolo.</div>
+                <div class="source">Fonte: <a href="https://www.unesco.org/en/articles/unesco-presents-assessment-damage-and-reconstruction-needs-higher-education-institutions-gaza" target="_blank">UNESCO, 2025</a></div>
+            </div>
+            <div class="card highlight-red">
+                <div class="label">Edifici universitari distrutti</div>
+                <div class="number">195 <span class="small">su 206</span></div>
+                <div class="desc">edifici universitari distrutti o con danni gravi.</div>
+                <div class="source">Fonte: <a href="https://www.unesco.org/en/articles/unesco-presents-assessment-damage-and-reconstruction-needs-higher-education-institutions-gaza" target="_blank">UNESCO, 2025</a></div>
+            </div>
+            <div class="card highlight-red">
+                <div class="label">Studenti senza istruzione</div>
+                <div class="number">87.000</div>
+                <div class="desc">studenti universitari hanno perso l'accesso all'istruzione.</div>
+                <div class="source">Fonte: <a href="https://www.un.org/unispal/document/after-two-years-of-war-gazas-education-system-on-the-brink-of-collapse-unicef/" target="_blank">UN, 2025</a></div>
+            </div>
+        </div>
+
+        <div style="margin-top: 16px;">
+            <div class="grid">
+                <div class="card">
+                    <div class="label">Islamic University of Gaza</div>
+                    <div class="number">59%</div>
+                    <div class="desc">10 edifici distrutti, 7 gravemente danneggiati.</div>
+                    <div class="source">Fonte: <a href="https://link.springer.com/article/10.1007/s44217-026-01570-2" target="_blank">Springer, 2025</a></div>
+                </div>
+                <div class="card">
+                    <div class="label">Al-Azhar University</div>
+                    <div class="number">78%</div>
+                    <div class="desc">5 edifici distrutti, 18 danneggiati.</div>
+                    <div class="source">Fonte: <a href="https://link.springer.com/article/10.1007/s44217-026-01570-2" target="_blank">Springer, 2025</a></div>
+                </div>
+                <div class="card">
+                    <div class="label">Al-Isra / Al-Aqsa</div>
+                    <div class="number">100%</div>
+                    <div class="desc">completamente distrutte.</div>
+                    <div class="source">Fonte: <a href="https://link.springer.com/article/10.1007/s44217-026-01570-2" target="_blank">Springer, 2025</a></div>
+                </div>
+                <div class="card">
+                    <div class="label">Danni totali stimati</div>
+                    <div class="number">$373M</div>
+                    <div class="desc">costo stimato per la ricostruzione.</div>
+                    <div class="source">Fonte: <a href="https://www.unesco.org/en/articles/unesco-presents-assessment-damage-and-reconstruction-needs-higher-education-institutions-gaza" target="_blank">UNESCO, 2025</a></div>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 16px;">
+            <h3 style="font-size:1rem; font-weight:600; color:#1a1a1a; margin-bottom:10px;">🕯️ Vittime tra studenti e docenti</h3>
+            <div class="grid">
+                <div class="card highlight-red">
+                    <div class="label">Studenti universitari uccisi</div>
+                    <div class="number">1.271</div>
+                    <div class="source">Fonte: <a href="https://www.un.org/unispal/document/after-two-years-of-war-gazas-education-system-on-the-brink-of-collapse-unicef/" target="_blank">UN, 2025</a></div>
+                </div>
+                <div class="card highlight-red">
+                    <div class="label">Studenti uccisi (2025)</div>
+                    <div class="number">578</div>
+                    <div class="source">Fonte: <a href="https://www.alquds.com/en/posts/2026/01/01/the-israeli-army-killed-7903-students-and-educational-staff-and-injured-11469-during-2025" target="_blank">Al-Quds, 2026</a></div>
+                </div>
+                <div class="card highlight-red">
+                    <div class="label">Docenti e ricercatori uccisi</div>
+                    <div class="number">193</div>
+                    <div class="source">Fonte: <a href="https://www.aa.com.tr/en/middle-east/gaza-strip-university-buildings-destroyed-academics-killed-in-israeli-attacks/3462731" target="_blank">Anadolu Agency, 2025</a></div>
+                </div>
+                <div class="card highlight-red">
+                    <div class="label">Personale ucciso/ferito</div>
+                    <div class="number">1.112</div>
+                    <div class="source">Fonte: <a href="https://www.unesco.org/en/articles/unesco-presents-assessment-damage-and-reconstruction-needs-higher-education-institutions-gaza" target="_blank">UNESCO, 2025</a></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fonti – Università -->
+        <div style="margin-top: 20px; padding-top: 14px; border-top: 2px solid #b31b1b;">
+            <h3 style="font-size:1rem; font-weight:700; color:#1a1a1a; margin-bottom:10px;">📚 Fonti – Università</h3>
+            <div class="sources-grid">
+                <div class="source-item">
+                    <span class="univ-name">UNESCO</span>
+                    <span class="univ-source"><a href="https://www.unesco.org/en/articles/unesco-presents-assessment-damage-and-reconstruction-needs-higher-education-institutions-gaza" target="_blank">Assessment of damage and reconstruction needs (2025)</a></span>
+                </div>
+                <div class="source-item">
+                    <span class="univ-name">Springer</span>
+                    <span class="univ-source"><a href="https://link.springer.com/article/10.1007/s44217-026-01570-2" target="_blank">Effects of war on higher education (2025)</a></span>
+                </div>
+                <div class="source-item">
+                    <span class="univ-name">UN / UNICEF</span>
+                    <span class="univ-source"><a href="https://www.un.org/unispal/document/after-two-years-of-war-gazas-education-system-on-the-brink-of-collapse-unicef/" target="_blank">Education system on the brink of collapse (2025)</a></span>
+                </div>
+                <div class="source-item">
+                    <span class="univ-name">Anadolu Agency</span>
+                    <span class="univ-source"><a href="https://www.aa.com.tr/en/middle-east/gaza-strip-university-buildings-destroyed-academics-killed-in-israeli-attacks/3462731" target="_blank">Academics killed (2025)</a></span>
+                </div>
+                <div class="source-item">
+                    <span class="univ-name">Al-Quds</span>
+                    <span class="univ-source"><a href="https://www.alquds.com/en/posts/2026/01/01/the-israeli-army-killed-7903-students-and-educational-staff-and-injured-11469-during-2025" target="_blank">Killed in 2025 (2026)</a></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== INFOGRAFICA 2: SCUOLE SUPERIORI ===== -->
+    <div class="section">
+        <h2>🏫 SCOLASTICIDIO – SCUOLE SUPERIORI <span class="badge">dati 2025</span></h2>
+
+        <div class="grid">
+            <div class="card highlight-red">
+                <div class="label">Studenti delle superiori uccisi</div>
+                <div class="number">4.000 <span class="small">+</span></div>
+                <div class="desc">studenti iscritti alle scuole secondarie uccisi.</div>
+                <div class="source">Fonte: <a href="https://www.saba.ye/en/news3519081.htm" target="_blank">Ministero Istruzione, 2025</a></div>
+            </div>
+            <div class="card highlight-red">
+                <div class="label">Studenti superiori sfollati</div>
+                <div class="number">74.000</div>
+                <div class="desc">studenti che vivono in condizioni di sfollamento.</div>
+                <div class="source">Fonte: <a href="https://saba.ye/en/news3482250.htm" target="_blank">Ministero Istruzione, 2025</a></div>
+            </div>
+            <div class="card highlight-red">
+                <div class="label">Studenti superiori feriti</div>
+                <div class="number">5.800 <span class="small">+</span></div>
+                <div class="desc">stimati tra i feriti totali.</div>
+                <div class="source">Fonte: <a href="https://english.wafa.ps/Pages/Details/158459" target="_blank">WAFA, 2025</a></div>
+            </div>
+            <div class="card highlight-dark">
+                <div class="label">Scuole superiori danneggiate</div>
+                <div class="number">98%</div>
+                <div class="desc">delle scuole secondarie hanno subito danni.</div>
+                <div class="source">Fonte: <a href="https://www.un.org/unispal/document/after-two-years-of-war-gazas-education-system-on-the-brink-of-collapse-unicef/" target="_blank">UNICEF, 2025</a></div>
+            </div>
+        </div>
+
+        <div style="margin-top: 16px;">
+            <div class="grid">
+                <div class="card">
+                    <div class="label">Scuole superiori distrutte</div>
+                    <div class="number">87</div>
+                    <div class="desc">edifici di istruzione secondaria completamente rasi al suolo.</div>
+                    <div class="source">Fonte: <a href="https://euromedmonitor.org/en/article/6994/Israel-obstructs-education-recovery-in-Gaza-amid-continued-scholasticide" target="_blank">Euro-Med Monitor, 2025</a></div>
+                </div>
+                <div class="card">
+                    <div class="label">Scuole superiori danneggiate</div>
+                    <div class="number">126</div>
+                    <div class="desc">con danni strutturali parziali o gravi.</div>
+                    <div class="source">Fonte: <a href="https://euromedmonitor.org/en/article/6994/Israel-obstructs-education-recovery-in-Gaza-amid-continued-scholasticide" target="_blank">Euro-Med Monitor, 2025</a></div>
+                </div>
+                <div class="card">
+                    <div class="label">Scuole superiori funzionanti</div>
+                    <div class="number">5</div>
+                    <div class="desc">solo 5 su 218 sono parzialmente agibili.</div>
+                    <div class="source">Fonte: <a href="https://www.un.org/unispal/document/ocha-humanitarian-situation-update-342-gaza-strip/#1" target="_blank">OCHA, 2025</a></div>
+                </div>
+                <div class="card">
+                    <div class="label">Da ricostruire</div>
+                    <div class="number">93%</div>
+                    <div class="desc">delle scuole secondarie necessitano di ricostruzione.</div>
+                    <div class="source">Fonte: <a href="https://inee.org/crisis-spotlight/gaza" target="_blank">INEE, 2025</a></div>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 16px;">
+            <h3 style="font-size:1rem; font-weight:600; color:#1a1a1a; margin-bottom:10px;">👩‍🏫 Docenti e studenti</h3>
+            <div class="two-col">
+                <div class="card highlight-red">
+                    <div class="label">Insegnanti delle superiori uccisi</div>
+                    <div class="number">187</div>
+                    <div class="source">Fonte: <a href="https://saba.ye/en/news3482250.htm" target="_blank">Ministero Istruzione, 2025</a></div>
+                </div>
+                <div class="card highlight-red">
+                    <div class="label">Studenti superiori dispersi</div>
+                    <div class="number">1.200</div>
+                    <div class="source">Fonte: <a href="https://inee.org/crisis-spotlight/gaza" target="_blank">INEE, 2025</a></div>
+                </div>
+            </div>
+            <div class="grid">
+                <div class="card">
+                    <div class="label">Esami annullati</div>
+                    <div class="number">78.000</div>
+                    <div class="desc">studenti che non hanno sostenuto gli esami per il secondo anno.</div>
+                    <div class="source">Fonte: <a href="https://www.un.org/unispal/document/after-two-years-of-war-gazas-education-system-on-the-brink-of-collapse-unicef/" target="_blank">UNICEF, 2025</a></div>
+                </div>
+                <div class="card">
+                    <div class="label">Attacchi diretti a scuole</div>
+                    <div class="number">89</div>
+                    <div class="desc">edifici scolastici secondari colpiti da attacchi aerei.</div>
+                    <div class="source">Fonte: <a href="https://euromedmonitor.org/en/article/6994/Israel-obstructs-education-recovery-in-Gaza-amid-continued-scholasticide" target="_blank">Euro-Med Monitor, 2025</a></div>
+                </div>
+                <div class="card">
+                    <div class="label">Tasso di abbandono</div>
+                    <div class="number">89%</div>
+                    <div class="desc">degli studenti delle superiori hanno abbandonato gli studi.</div>
+                    <div class="source">Fonte: <a href="https://inee.org/crisis-spotlight/gaza" target="_blank">INEE, 2025</a></div>
+                </div>
+                <div class="card">
+                    <div class="label">Scuole usate come rifugi</div>
+                    <div class="number">56</div>
+                    <div class="desc">edifici scolastici secondari adibiti a centri di accoglienza.</div>
+                    <div class="source">Fonte: <a href="https://www.un.org/unispal/document/ocha-humanitarian-situation-update-342-gaza-strip/#1" target="_blank">OCHA, 2025</a></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fonti – Scuole Superiori -->
+        <div style="margin-top: 20px; padding-top: 14px; border-top: 2px solid #b31b1b;">
+            <h3 style="font-size:1rem; font-weight:700; color:#1a1a1a; margin-bottom:10px;">📚 Fonti – Scuole Superiori</h3>
+            <div class="sources-grid">
+                <div class="source-item">
+                    <span class="univ-name">Ministero Istruzione</span>
+                    <span class="univ-source"><a href="https://www.saba.ye/en/news3519081.htm" target="_blank">High school students killed (2025)</a></span>
+                </div>
+                <div class="source-item">
+                    <span class="univ-name">Ministero Istruzione</span>
+                    <span class="univ-source"><a href="https://saba.ye/en/news3482250.htm" target="_blank">Students and teachers killed (2025)</a></span>
+                </div>
+                <div class="source-item">
+                    <span class="univ-name">Euro-Med Monitor</span>
+                    <span class="univ-source"><a href="https://euromedmonitor.org/en/article/6994/Israel-obstructs-education-recovery-in-Gaza-amid-continued-scholasticide" target="_blank">Israel obstructs education recovery (2025)</a></span>
+                </div>
+                <div class="source-item">
+                    <span class="univ-name">INEE</span>
+                    <span class="univ-source"><a href="https://inee.org/crisis-spotlight/gaza" target="_blank">Crisis Spotlight: Gaza (2025)</a></span>
+                </div>
+                <div class="source-item">
+                    <span class="univ-name">UN OCHA</span>
+                    <span class="univ-source"><a href="https://www.un.org/unispal/document/ocha-humanitarian-situation-update-342-gaza-strip/#1" target="_blank">Humanitarian situation update (2025)</a></span>
+                </div>
+                <div class="source-item">
+                    <span class="univ-name">UNICEF</span>
+                    <span class="univ-source"><a href="https://www.un.org/unispal/document/after-two-years-of-war-gazas-education-system-on-the-brink-of-collapse-unicef/" target="_blank">Education system on the brink (2025)</a></span>
+                </div>
+                <div class="source-item">
+                    <span class="univ-name">WAFA</span>
+                    <span class="univ-source"><a href="https://english.wafa.ps/Pages/Details/158459" target="_blank">Students killed and injured (2025)</a></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FONTI – MAPPA ===== -->
+    <div class="section">
+        <h2>📚 Fonti – Mappa (contorni e coordinate)</h2>
+        <div class="sources-grid">
+            <div class="source-item">
+                <span class="univ-name">Wikipedia</span>
+                <span class="univ-source"><a href="https://he.wikipedia.org/wiki/%D7%94%D7%90%D7%95%D7%A0%D7%99%D7%91%D7%A8%D7%A1%D7%99%D7%98%D7%94_%D7%94%D7%90%D7%A1%D7%9C%D7%90%D7%9E%D7%99%D7%AA_%D7%91%D7%A2%D7%96%D7%94" target="_blank">IUG – confini e coordinate</a></span>
+            </div>
+            <div class="source-item">
+                <span class="univ-name">Wikipedia</span>
+                <span class="univ-source"><a href="https://es.wikipedia.org/wiki/Universidad_de_al-Azhar_de_Gaza" target="_blank">Al-Azhar – coordinate</a></span>
+            </div>
+            <div class="source-item">
+                <span class="univ-name">Wikipedia</span>
+                <span class="univ-source"><a href="https://es.wikipedia.org/wiki/Universidad_Al-Aqsa" target="_blank">Al-Aqsa – coordinate</a></span>
+            </div>
+            <div class="source-item">
+                <span class="univ-name">Wikipedia</span>
+                <span class="univ-source"><a href="https://en.wikipedia.org/wiki/Israa_University_(Palestine)" target="_blank">Al-Isra – coordinate</a></span>
+            </div>
+            <div class="source-item">
+                <span class="univ-name">Wikipedia</span>
+                <span class="univ-source"><a href="https://es.wikipedia.org/wiki/Universidad_de_Palestina" target="_blank">University of Palestine – coordinate</a></span>
+            </div>
+            <div class="source-item">
+                <span class="univ-name">Google Maps</span>
+                <span class="univ-source"><a href="https://www.google.com/maps" target="_blank">Verifica posizionamento edifici</a></span>
+            </div>
+            <div class="source-item">
+                <span class="univ-name">Gaza. Forensic Architecture</span>
+                <span class="univ-source"><a href="https://forensic-architecture.org/investigation/gaza-2023" target="_blank">Analisi spaziali e mappatura (2023-2025)</a></span>
+            </div>
+        </div>
+        <div class="sources-note">
+            <strong>Nota:</strong> I contorni degli edifici sulla mappa sono stati ricostruiti sulla base di immagini satellitari e descrizioni dei confini disponibili su Wikipedia, Google Maps e Forensic Architecture, antecedenti a settembre 2023. Le informazioni sui livelli di distruzione sono state raccolte da rapporti accademici e istituzionali pubblicati nel 2025.
+        </div>
+    </div>
+
+    <div class="meta">
+        Pagina unica – Mappa interattiva + infografiche su Università e Scuole Superiori di Gaza. Dati aggiornati al 2025.
+    </div>
+</div>
+
+<!-- ===== SCRIPT GOOGLE MAPS ===== -->
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBwlSoeQ9W2LsaVWLKjSoVlEThbmFDnTj8&callback=initMap" async defer></script>
+
+<script>
+    // ===== VIDEO =====
+    document.addEventListener('DOMContentLoaded', function() {
+        const videoInput = document.getElementById('videoInput');
+        const videoPlayer = document.getElementById('videoPlayer');
+        const fileNameSpan = document.getElementById('fileName');
+        const removeBtn = document.getElementById('removeVideoBtn');
+
+        videoInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const url = URL.createObjectURL(file);
+                videoPlayer.src = url;
+                videoPlayer.load();
+                fileNameSpan.textContent = file.name;
+            } else {
+                fileNameSpan.textContent = 'Nessun file selezionato';
+            }
+        });
+
+        removeBtn.addEventListener('click', function() {
+            videoPlayer.pause();
+            videoPlayer.src = '';
+            videoInput.value = '';
+            fileNameSpan.textContent = 'Nessun file selezionato';
+            if (videoPlayer.src) {
+                URL.revokeObjectURL(videoPlayer.src);
+            }
+        });
+    });
+
+    // ===== DATI UNIVERSITÀ PER MAPPA =====
+    const universityData = {
+        "iug": {
+            "name": "Islamic University of Gaza",
+            "shortName": "IUG",
+            "status": "grave",
+            "statusLabel": "Gravemente danneggiata",
+            "detail": "10 edifici distrutti, 7 gravemente danneggiati. Laboratori e biblioteca principale inagibili.",
+            "source": "Springer, 2025",
+            "sourceUrl": "https://link.springer.com/article/10.1007/s44217-026-01570-2",
+            "color": "#e74c3c",
+            "polygon": [
+                { lat: 31.5148, lng: 34.4372 },
+                { lat: 31.5148, lng: 34.4398 },
+                { lat: 31.5140, lng: 34.4402 },
+                { lat: 31.5135, lng: 34.4398 },
+                { lat: 31.5135, lng: 34.4385 },
+                { lat: 31.5128, lng: 34.4382 },
+                { lat: 31.5125, lng: 34.4378 },
+                { lat: 31.5128, lng: 34.4370 },
+                { lat: 31.5138, lng: 34.4368 }
+            ]
+        },
+        "alazhar": {
+            "name": "Al-Azhar University (Gaza City)",
+            "shortName": "Al-Azhar Gaza",
+            "status": "danneggiata",
+            "statusLabel": "Danneggiata",
+            "detail": "5 edifici completamente distrutti, 18 danneggiati. Facoltà di Scienze e Ingegneria colpite.",
+            "source": "Springer, 2025",
+            "sourceUrl": "https://link.springer.com/article/10.1007/s44217-026-01570-2",
+            "color": "#3498db",
+            "polygon": [
+                { lat: 31.5158, lng: 34.4358 },
+                { lat: 31.5158, lng: 34.4376 },
+                { lat: 31.5150, lng: 34.4380 },
+                { lat: 31.5148, lng: 34.4376 },
+                { lat: 31.5148, lng: 34.4366 },
+                { lat: 31.5142, lng: 34.4362 },
+                { lat: 31.5142, lng: 34.4354 },
+                { lat: 31.5150, lng: 34.4350 }
+            ]
+        },
+        "alazhar_khan": {
+            "name": "Al-Azhar University (Khan Yunis)",
+            "shortName": "Al-Azhar Sud",
+            "status": "danneggiata",
+            "statusLabel": "Danneggiata",
+            "detail": "Sede distaccata di Al-Azhar a Khan Yunis. Danni significativi alle strutture didattiche.",
+            "source": "Springer, 2025",
+            "sourceUrl": "https://link.springer.com/article/10.1007/s44217-026-01570-2",
+            "color": "#2ecc71",
+            "polygon": [
+                { lat: 31.3450, lng: 34.3050 },
+                { lat: 31.3450, lng: 34.3070 },
+                { lat: 31.3435, lng: 34.3075 },
+                { lat: 31.3425, lng: 34.3065 },
+                { lat: 31.3425, lng: 34.3050 },
+                { lat: 31.3435, lng: 34.3045 }
+            ]
+        },
+        "alazhar_mughraqa": {
+            "name": "Al-Azhar University (Al-Mughraqa)",
+            "shortName": "Al-Azhar Mugh.",
+            "status": "distrutta",
+            "statusLabel": "Completamente distrutta",
+            "detail": "Nuovo campus di Al-Mughraqa completamente distrutto il 4 novembre 2023.",
+            "source": "Springer, 2025",
+            "sourceUrl": "https://link.springer.com/article/10.1007/s44217-026-01570-2",
+            "color": "#f1c40f",
+            "polygon": [
+                { lat: 31.4660, lng: 34.4090 },
+                { lat: 31.4660, lng: 34.4105 },
+                { lat: 31.4650, lng: 34.4110 },
+                { lat: 31.4645, lng: 34.4100 },
+                { lat: 31.4650, lng: 34.4088 }
+            ]
+        },
+        "alazhar_hanoon": {
+            "name": "Al-Azhar University (Beit Hanoun)",
+            "shortName": "Al-Azhar Nord",
+            "status": "danneggiata",
+            "statusLabel": "Danneggiata",
+            "detail": "Campus di Beit Hanoun, una delle sedi di Al-Azhar. Danni significativi.",
+            "source": "Amnesty International / Springer, 2025",
+            "sourceUrl": "https://link.springer.com/article/10.1007/s44217-026-01570-2",
+            "color": "#e67e22",
+            "polygon": [
+                { lat: 31.5350, lng: 34.5380 },
+                { lat: 31.5350, lng: 34.5400 },
+                { lat: 31.5335, lng: 34.5405 },
+                { lat: 31.5325, lng: 34.5395 },
+                { lat: 31.5325, lng: 34.5380 },
+                { lat: 31.5335, lng: 34.5375 }
+            ]
+        },
+        "alaqsa": {
+            "name": "Al-Aqsa University",
+            "shortName": "Al-Aqsa",
+            "status": "distrutta",
+            "statusLabel": "Completamente distrutta",
+            "detail": "Tutti gli edifici del campus principale sono stati rasi al suolo.",
+            "source": "Springer, 2025",
+            "sourceUrl": "https://link.springer.com/article/10.1007/s44217-026-01570-2",
+            "color": "#9b59b6",
+            "polygon": [
+                { lat: 31.5128, lng: 34.4392 },
+                { lat: 31.5128, lng: 34.4410 },
+                { lat: 31.5120, lng: 34.4415 },
+                { lat: 31.5110, lng: 34.4410 },
+                { lat: 31.5105, lng: 34.4400 },
+                { lat: 31.5110, lng: 34.4390 },
+                { lat: 31.5118, lng: 34.4388 }
+            ]
+        },
+        "alisra": {
+            "name": "Al-Isra University",
+            "shortName": "Al-Isra",
+            "status": "distrutta",
+            "statusLabel": "Completamente distrutta",
+            "detail": "Campus completamente distrutto. Strutture inagibili.",
+            "source": "Springer, 2025",
+            "sourceUrl": "https://link.springer.com/article/10.1007/s44217-026-01570-2",
+            "color": "#f39c12",
+            "polygon": [
+                { lat: 31.5242, lng: 34.4512 },
+                { lat: 31.5242, lng: 34.4530 },
+                { lat: 31.5230, lng: 34.4538 },
+                { lat: 31.5220, lng: 34.4530 },
+                { lat: 31.5220, lng: 34.4512 },
+                { lat: 31.5230, lng: 34.4508 }
+            ]
+        },
+        "upalestine": {
+            "name": "University of Palestine",
+            "shortName": "UoP",
+            "status": "danneggiata",
+            "statusLabel": "Danneggiata",
+            "detail": "Danni significativi a diverse facoltà. Alcuni edifici sono crollati.",
+            "source": "UNESCO, 2025",
+            "sourceUrl": "https://www.unesco.org/en/articles/unesco-presents-assessment-damage-and-reconstruction-needs-higher-education-institutions-gaza",
+            "color": "#1abc9c",
+            "polygon": [
+                { lat: 31.4768, lng: 34.4022 },
+                { lat: 31.4768, lng: 34.4040 },
+                { lat: 31.4756, lng: 34.4048 },
+                { lat: 31.4748, lng: 34.4040 },
+                { lat: 31.4748, lng: 34.4022 },
+                { lat: 31.4758, lng: 34.4018 }
+            ]
+        },
+        "gazauniv": {
+            "name": "Gaza University",
+            "shortName": "Gaza Univ.",
+            "status": "danneggiata",
+            "statusLabel": "Danneggiata",
+            "detail": "Danni strutturali a 3 edifici principali. Aule e laboratori parzialmente distrutti.",
+            "source": "UN OCHA, 2025",
+            "sourceUrl": "https://reliefweb.int/report/occupied-palestinian-territory/scholasticide-continues-israels-ongoing-destruction-gazas-education-system-jeopardizes-entire-generations-future-enar",
+            "color": "#e67e22",
+            "polygon": [
+                { lat: 31.5082, lng: 34.4720 },
+                { lat: 31.5082, lng: 34.4735 },
+                { lat: 31.5072, lng: 34.4742 },
+                { lat: 31.5062, lng: 34.4735 },
+                { lat: 31.5060, lng: 34.4722 },
+                { lat: 31.5068, lng: 34.4715 },
+                { lat: 31.5078, lng: 34.4718 }
+            ]
+        },
+        "ptc": {
+            "name": "Palestine Technical College",
+            "shortName": "PTC",
+            "status": "grave",
+            "statusLabel": "Gravemente danneggiata",
+            "detail": "Strutture per l'istruzione tecnica distrutte al 90%. Laboratori inagibili.",
+            "source": "UNESCO, 2025",
+            "sourceUrl": "https://www.unesco.org/en/articles/unesco-presents-assessment-damage-and-reconstruction-needs-higher-education-institutions-gaza",
+            "color": "#2c3e50",
+            "polygon": [
+                { lat: 31.4188, lng: 34.3502 },
+                { lat: 31.4188, lng: 34.3520 },
+                { lat: 31.4176, lng: 34.3528 },
+                { lat: 31.4166, lng: 34.3520 },
+                { lat: 31.4166, lng: 34.3502 },
+                { lat: 31.4178, lng: 34.3498 }
+            ]
+        }
+    };
+
+    const statusColors = {
+        'distrutta': '#b31b1b',
+        'grave': '#d96c2b',
+        'danneggiata': '#f0b34b',
+        'leggera': '#6a9e6a'
+    };
+
+    // ===== POPUP DRAGGABILI =====
+    let openPopups = [];
+
+    function createDraggablePopup(map, position, data) {
+        const color = statusColors[data.status] || '#888';
+        const popupDiv = document.createElement('div');
+        popupDiv.className = 'custom-popup';
+        popupDiv.innerHTML = `
+            <div class="drag-handle"></div>
+            <button class="popup-close">✕</button>
+            <span class="popup-title">${data.name}</span>
+            <span class="popup-status" style="background:${color};">${data.statusLabel}</span>
+            <div class="popup-detail">${data.detail}</div>
+            <div class="popup-source">Fonte: <a href="${data.sourceUrl}" target="_blank">${data.source}</a></div>
+        `;
+
+        const overlay = new google.maps.OverlayView();
+        overlay.onAdd = function() {
+            this.getPanes().floatPane.appendChild(popupDiv);
+        };
+        overlay.draw = function() {
+            const point = this.getProjection().fromLatLngToDivPixel(position);
+            if (point) {
+                popupDiv.style.left = (point.x - 120) + 'px';
+                popupDiv.style.top = (point.y - 10) + 'px';
+            }
+        };
+        overlay.onRemove = function() {
+            if (popupDiv.parentNode) popupDiv.parentNode.removeChild(popupDiv);
+        };
+        overlay.setMap(map);
+
+        let isDragging = false, startX, startY;
+
+        function startDrag(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const touch = e.touches ? e.touches[0] : e;
+            isDragging = true;
+            popupDiv.style.cursor = 'grabbing';
+            const rect = popupDiv.getBoundingClientRect();
+            startX = touch.clientX - rect.left;
+            startY = touch.clientY - rect.top;
+            document.addEventListener('mousemove', onDrag);
+            document.addEventListener('mouseup', stopDrag);
+            document.addEventListener('touchmove', onDrag, { passive: false });
+            document.addEventListener('touchend', stopDrag, { passive: false });
+        }
+
+        function onDrag(e) {
+            if (!isDragging) return;
+            e.preventDefault();
+            const touch = e.touches ? e.touches[0] : e;
+            const rect = popupDiv.getBoundingClientRect();
+            const container = map.getDiv().getBoundingClientRect();
+            let left = touch.clientX - container.left - startX;
+            let top = touch.clientY - container.top - startY;
+            left = Math.max(0, Math.min(left, container.width - rect.width));
+            top = Math.max(0, Math.min(top, container.height - rect.height));
+            popupDiv.style.left = left + 'px';
+            popupDiv.style.top = top + 'px';
+        }
+
+        function stopDrag() {
+            if (isDragging) {
+                isDragging = false;
+                popupDiv.style.cursor = 'grab';
+                document.removeEventListener('mousemove', onDrag);
+                document.removeEventListener('mouseup', stopDrag);
+                document.removeEventListener('touchmove', onDrag);
+                document.removeEventListener('touchend', stopDrag);
+            }
+        }
+
+        const handle = popupDiv.querySelector('.drag-handle');
+        handle.addEventListener('mousedown', startDrag);
+        handle.addEventListener('touchstart', startDrag, { passive: false });
+
+        popupDiv.addEventListener('mousedown', function(e) {
+            if (e.target.closest('.popup-close') || e.target.closest('a')) return;
+            startDrag(e);
+        });
+        popupDiv.addEventListener('touchstart', function(e) {
+            if (e.target.closest('.popup-close') || e.target.closest('a')) return;
+            startDrag(e);
+        }, { passive: false });
+
+        popupDiv.querySelector('.popup-close').addEventListener('click', function() {
+            overlay.setMap(null);
+            const idx = openPopups.indexOf(overlay);
+            if (idx > -1) openPopups.splice(idx, 1);
+        });
+
+        openPopups.push(overlay);
+        return overlay;
+    }
+
+    // ===== INIZIALIZZA MAPPA =====
+    let map;
+
+    function initMap() {
+        map = new google.maps.Map(document.getElementById('map'), {
+            center: { lat: 31.4500, lng: 34.4000 },
+            zoom: 10,
+            mapTypeId: 'hybrid',
+            streetViewControl: false,
+            mapTypeControl: false,
+            rotateControl: true,
+            tilt: 45
+        });
+
+        const legendContainer = document.getElementById('legendContainer');
+        Object.keys(universityData).forEach(key => {
+            const data = universityData[key];
+            const item = document.createElement('span');
+            item.className = 'legend-item';
+            item.innerHTML = `<span class="legend-color" style="background:${data.color};"></span> ${data.shortName}`;
+            legendContainer.appendChild(item);
+        });
+
+        Object.keys(universityData).forEach(key => {
+            const data = universityData[key];
+            const polygon = new google.maps.Polygon({
+                paths: data.polygon,
+                strokeColor: data.color,
+                strokeWeight: 3,
+                strokeOpacity: 1.0,
+                fillColor: data.color,
+                fillOpacity: 0.08,
+                clickable: true
+            });
+            polygon.setMap(map);
+
+            const bounds = new google.maps.LatLngBounds();
+            data.polygon.forEach(c => bounds.extend(c));
+            const center = bounds.getCenter();
+
+            new google.maps.Marker({
+                position: center,
+                map: map,
+                icon: { url: 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"><rect width="1" height="1" fill="none"/></svg>'), labelOrigin: new google.maps.Point(0,0) },
+                label: { text: data.shortName, className: 'univ-label', color: data.color, fontSize: '14px', fontWeight: 'bold' },
+                clickable: false,
+                zIndex: 1000
+            });
+
+            polygon.addListener('click', function(event) {
+                const pos = event.latLng || center;
+                createDraggablePopup(map, pos, data);
+            });
+        });
+
+        const bounds = new google.maps.LatLngBounds();
+        Object.values(universityData).forEach(data => data.polygon.forEach(c => bounds.extend(c)));
+        map.fitBounds(bounds);
+    }
+
+    window.initMap = initMap;
+</script>
+</body>
+</html>
